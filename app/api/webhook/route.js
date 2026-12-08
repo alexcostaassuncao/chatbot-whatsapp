@@ -53,6 +53,13 @@ export async function POST(req) {
     return new Response('ok');
   }
 
+  // Guarda um resumo de cada chamada (para o diagnóstico)
+  try {
+    const v = corpo.entry?.[0]?.changes?.[0];
+    const resumo = JSON.stringify({ campo: v?.field, numero: v?.value?.metadata?.phone_number_id, msgs: v?.value?.messages?.length || 0, status: v?.value?.statuses?.[0]?.status, erro: v?.value?.statuses?.[0]?.errors?.[0]?.title });
+    await executar('INSERT INTO webhook_log (em, resumo) VALUES (?, ?)', [Date.now(), resumo]);
+  } catch {}
+
   try {
     for (const entrada of corpo.entry || []) {
       for (const mudanca of entrada.changes || []) {
