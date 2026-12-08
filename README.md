@@ -57,11 +57,16 @@ npm run dev
 2. Copie a **URL** (`libsql://...`) e gere um **token**.
 3. No `.env.local`, troque `TURSO_DATABASE_URL` e `TURSO_AUTH_TOKEN` e rode `npm run seed`.
 
+### Jeito mais fácil: integração Turso na Vercel
+Na Vercel: projeto → **Storage** → **Turso** → criar/conectar banco. A integração cadastra
+`TURSO_DATABASE_URL` e `TURSO_AUTH_TOKEN` sozinha. As empresas de teste são criadas
+automaticamente no primeiro acesso (`DEMO_AUTOMATICA`, ligada por padrão).
+
 ### Vercel
 1. Suba o projeto para o GitHub (o `.env.local` e o `local.db` não vão: estão no `.gitignore`).
 2. Vercel → Add New → Project → importe o repositório.
 3. Em Environment Variables, cadastre: `TURSO_DATABASE_URL`, `TURSO_AUTH_TOKEN`,
-   `SESSION_SECRET`, `SIMULADOR_ATIVO`, e as do WhatsApp quando tiver.
+   `SESSION_SECRET` (opcional), `SIMULADOR_ATIVO`, e as do WhatsApp quando tiver.
 4. Deploy.
 
 > O plano Hobby da Vercel é para uso pessoal/não comercial. Para clientes pagantes, use o Pro.
