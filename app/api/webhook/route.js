@@ -12,7 +12,9 @@ export async function GET(req) {
   const url = new URL(req.url);
   const modo = url.searchParams.get('hub.mode');
   const token = url.searchParams.get('hub.verify_token');
-  if (modo === 'subscribe' && token && token === process.env.WHATSAPP_VERIFY_TOKEN) {
+  // Senha de verificação: a da variável, ou a padrão de teste
+  const esperado = process.env.WHATSAPP_VERIFY_TOKEN || 'chatbot-teste-2026';
+  if (modo === 'subscribe' && token && token === esperado) {
     return new Response(url.searchParams.get('hub.challenge'), { status: 200 });
   }
   return new Response('Proibido', { status: 403 });
